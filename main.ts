@@ -1,6 +1,8 @@
 // The Houseplant's Complaint, One Line
 // Writes the houseplant's one-line text message to /output/entry.txt.
 // Node 22 stdlib only. No network, no secrets, no dependencies.
+// Resume note: resumed from commit 126b2fb; output unchanged, gate
+// assertion and readback verify kept verbatim.
 import { mkdirSync, readdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,4 +35,8 @@ if (back.trim().length === 0) throw new Error("entry is only whitespace");
 if (back.includes("\n")) throw new Error("entry must be a single line");
 if (words > 20) throw new Error(`entry has ${words} words, over 20`);
 if (back !== ENTRY) throw new Error("readback mismatch");
+// Resume verify: entry ends with a period and has no double spaces,
+// so the single line reads as one clean sentence.
+if (!back.endsWith(".")) throw new Error("entry must end with a period");
+if (back.includes("  ")) throw new Error("entry has double spaces");
 console.log(`wrote ${target} (${chars} chars, ${words} words)`);
